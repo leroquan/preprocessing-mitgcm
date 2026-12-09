@@ -12,12 +12,12 @@
     "initialization_type": "simstrat",
     "with_rivers": false
   },
-  "current_project_neuch": {
+  "current_project": {
     "simulation_name": "neuchatel_100m_2025",
     "lake_name": "neuchatel",
-    "grid_config_name": "200m",
-    "start_date": "20251231",
-    "end_date": "20260301",
+    "grid_config_name": "100m",
+    "start_date": "20250601",
+    "end_date": "20250610",
     "reference_date": "20250101",
     "weather_model": "icon",
     "computer_config": "kball_laken",
@@ -25,17 +25,17 @@
     "initialization_type": "pickup",
     "with_rivers": false
   },
-  "current_project": {
+  "current_project_gen": {
     "simulation_name": "geneva_100m_2025",
     "lake_name": "geneva",
     "grid_config_name": "100m",
-    "start_date": "20250301",
+    "start_date": "20250101",
     "end_date": "20260301",
-    "reference_date": "20250301",
+    "reference_date": "20250101",
     "weather_model": "icon",
     "computer_config": "cscs_eiger",
     "template_folder": ["default","exch2", "crop_results"],
-    "initialization_type": "pickup",
+    "initialization_type": "idronaut",
     "with_rivers": false
   },
   "current_project_zug": {
@@ -55,6 +55,7 @@
   "available_lakes": ["geneva", "zurich", "lucerne", "neuchatel", "zug", "dummy_rectangle"],
   "available_templates": ["default", "exch2", "obcs", "crop_results", "zug", "EOF_synthetic"],
   "available_compute_config": ["cscs_daint", "cscs_eiger","kball_laken"],
+  "available_initialization": ["pickup", "idronaut", "simstrat"],
 
 
   "calibration": {
@@ -87,7 +88,6 @@
       "a_lw": 0.9,
       "exf_albedo": 0.1,
       "viscC2smag": 0.3,
-      "viscAhGrid": 0.00015142478199073935,
       "diffKhT": 0.02366012218605303,
       "viscAz": 1e-05,
       "diffKzT": 1e-05,

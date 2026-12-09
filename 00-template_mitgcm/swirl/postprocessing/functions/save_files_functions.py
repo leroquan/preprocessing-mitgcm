@@ -67,7 +67,7 @@ def reformat_and_save_mitgcm_results(uvel, vvel, wvel, theta, times, depths, gri
     # Optional rotation
     if "rotation" in grid.parameters:
         print(f"Rotating u,v by {-grid.parameters['rotation']}°")
-        theta_rad = np.deg2rad(-grid.parameters["rotation"])
+        theta_rad = np.deg2rad(grid.parameters["rotation"])
         u = uvel * np.cos(theta_rad) - vvel * np.sin(theta_rad)
         v = uvel * np.sin(theta_rad) + vvel * np.cos(theta_rad)
     else:
