@@ -285,7 +285,7 @@ def get_cloud_from_simstrat_input(start_date, end_date, mitgcm_grid):
 
 def extract_and_save_surface_forcings(output_folder_path: str, start_date: str, end_date: str,
                                       path_raw_weather_folder: str, mitgcm_grid: MitgcmGrid,
-                                      a_lw: float,
+                                      a_lw: float, grid_rotation:float,
                                       weather_model_type=""):
     """
     Extract surface forcings from json files coming from the Alplakes API and save them as binary files for MITgcm use.
@@ -305,14 +305,28 @@ def extract_and_save_surface_forcings(output_folder_path: str, start_date: str, 
         print(f'Interpolating {var_name} to grid...')
         data = interp_concat_json(path_raw_weather_folder, var_name, start_date, end_date, mitgcm_grid,
                                   weather_model_type)
-        # data = data.fillna(0)  # Handle missing values early
+
         print(f'Saving {output_name}...')
         write_binary(os.path.join(output_folder_path, f'{output_name}.bin'), data)
 
         return data
 
-    process_variable('U', 'u10')
-    process_variable('V', 'v10')
+    # Wind treated separately to account for grid rotation
+    u10 = interp_concat_json(path_raw_weather_folder,'U', start_date, end_date, mitgcm_grid, 
+                             weather_model_type)
+    v10 = interp_concat_json(path_raw_weather_folder,'V', start_date, end_date, mitgcm_grid, 
+                             weather_model_type)
+
+    # On a Cartesian grid without EXF interpolation MITgcm reads uwind/vwind as
+    # components along the model x/y axes. The grid x-axis points `rotation`
+    # degrees anticlockwise from east, so rotate the geographic (east, north)
+    # wind by -rotation into the grid frame.
+    print('Rotating wind into grid frame ({}°).'.format(-grid_rotation))
+    theta = np.deg2rad(grid_rotation)
+    u10, v10 = u10 * np.cos(theta) + v10 * np.sin(theta), -u10 * np.sin(theta) + v10 * np.cos(theta)
+
+    write_binary(os.path.join(output_folder_path, 'u10.bin'),u10)
+    write_binary(os.path.join(output_folder_path, 'v10.bin'),v10)
 
     swdown = process_variable('GLOB', 'swdown')
 
